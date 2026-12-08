@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nab-bg: #101317;
+    --nab-surface: #161A20;
+    --nab-surface-elevated: #1D222A;
+    --nab-border: rgba(212, 185, 138, 0.16);
+    --nab-gold: #D4B98A;
+    --nab-gold-bright: #E8D5B0;
+    --nab-cyan: #59B7D9;
+    --nab-text: #F3F4F6;
+    --nab-muted: #9CA3AF;
+
+    --font-display: 'Bebas Neue', 'IBM Plex Sans Arabic', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+    --font-arabic: 'BBC Reith Arabic', 'BBC Nassim', 'BBC', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  html {
+    background-color: #101317;
+    color: #F3F4F6;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #101317;
+    overflow-x: hidden;
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Brushed steel & radial metallic background layer */
+.nab-radial-backdrop {
+  background-color: #101317;
+  background-image:
+    radial-gradient(circle at 75% 20%, rgba(212, 185, 138, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(89, 183, 217, 0.06) 0%, transparent 42%),
+    url('/nab-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Subtle film grain & metallic hairline border */
+.nab-glass {
+  background: linear-gradient(145deg, rgba(22, 26, 32, 0.86), rgba(16, 19, 23, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 185, 138, 0.16);
+}
+
+.nab-gold-gradient {
+  background: linear-gradient(135deg, #F0DFC2 0%, #D4B98A 48%, #9A7D4F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nab-btn-gold {
+  background: linear-gradient(135deg, #E8D5B0 0%, #C8A66D 100%);
+  color: #101317;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.nab-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -6px rgba(212, 185, 138, 0.35);
+  filter: brightness(1.06);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101317;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272D36;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4B98A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nab-btn-gold:hover {
+    transform: none;
+  }
+}
