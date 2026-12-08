@@ -213,7 +213,7 @@ export function App() {
             className="flex items-center gap-3 cursor-pointer text-left shrink-0"
           >
             <img
-              src="/nab-logo.png"
+              src={`${import.meta.env.BASE_URL}nab-logo.png`}
               alt="NAB Production Logo"
               className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,185,138,0.3)]"
             />
@@ -351,7 +351,7 @@ export function App() {
                     className="absolute -inset-px rounded-3xl bg-gradient-to-br from-[#D4B98A]/20 via-transparent to-[#59B7D9]/20 pointer-events-none"
                   />
                   <img
-                    src="/nab-logo.png"
+                    src={`${import.meta.env.BASE_URL}nab-logo.png`}
                     alt="NAB Production Studios Metallic Emblem"
                     className="w-64 sm:w-72 h-auto object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.75)] relative z-10"
                   />
@@ -658,7 +658,7 @@ export function App() {
 
             <footer className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
               <div className="flex items-center gap-3">
-                <img src="/nab-logo.png" alt="NAB Production" className="h-6 w-auto" />
+                <img src={`${import.meta.env.BASE_URL}nab-logo.png`} alt="NAB Production" className="h-6 w-auto" />
                 <span>© {new Date().getFullYear()} NAB Production — Creative Production</span>
               </div>
 

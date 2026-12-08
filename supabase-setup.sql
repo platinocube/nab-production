@@ -22,6 +22,10 @@ create table if not exists public.portfolio_items (
 
 alter table public.portfolio_items enable row level security;
 
+-- New projects don't expose tables to the API by default; RLS below still limits writes to the admin.
+grant select on public.portfolio_items to anon, authenticated;
+grant insert, update, delete on public.portfolio_items to authenticated;
+
 drop policy if exists "Public can view portfolio items" on public.portfolio_items;
 create policy "Public can view portfolio items"
   on public.portfolio_items
